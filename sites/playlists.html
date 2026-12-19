@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head><!-- dp-plain-page -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>מרכז פלייליסטים ביוטיוב</title>
+<style>
+:root{color-scheme:dark;--bg:#060a13;--surface:#101828;--deep:#0b1220;--line:#293751;--blue:#1a5fe0;--ink:#eaf0fa;--muted:#adbed9;--accent:#8ebaff;font:100%/1.45 Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box;border-radius:0;min-width:0}
+body,h1,h2,p{margin:0}
+body{background:var(--bg);color:var(--ink);overflow-wrap:anywhere}
+main{max-width:1320px;margin:auto;padding:clamp(12px,2.8vw,40px)}
+button,a{font:inherit;color:inherit;cursor:pointer;min-height:46px}
+button{margin:0;padding:0;text-align:right;border:1px solid var(--line);background:var(--surface)}
+button:hover,a:hover{border-color:var(--accent);background:#192b49}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2{line-height:1.25}
+h1{display:flex;align-items:center;gap:.55rem;font-size:clamp(1.45rem,2.45vw,2.1rem);margin-bottom:1.1rem}
+h1 svg{color:var(--accent)}
+h2{font-size:clamp(1.25rem,1.8vw,1.65rem)}
+.layout{display:grid;grid-template-columns:minmax(245px,25%) minmax(0,1fr);gap:clamp(14px,2vw,28px);align-items:start}
+#lists{display:grid;gap:.45rem}
+#lists button{display:flex;align-items:center;gap:.7rem;font-weight:600;padding:.48rem;min-height:56px}
+#lists img{width:31%;aspect-ratio:16/9;object-fit:cover;flex:none;background:var(--deep)}
+#lists button[aria-pressed=true]{background:var(--blue);color:white;border-color:#488bff}
+#player{background:var(--deep);border:1px solid var(--line);scroll-margin-block:12px}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:clamp(12px,1.4vw,20px)}
+#channel{margin-top:.25rem;color:var(--muted)}
+#external{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-weight:600;color:var(--accent);padding:.55rem .9rem;border:1px solid var(--line);white-space:nowrap;text-decoration:none;flex:none}
+#external svg{width:1.1rem}
+iframe{display:block;border:0;width:100%;aspect-ratio:16/9;background:#000}
+#more{margin-top:clamp(22px,2.6vw,36px)}
+#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem 1rem;margin-top:1rem}
+#cards button{display:flex;flex-direction:column;gap:.55rem}
+#cards button[aria-pressed=true]{border-color:var(--accent);background:#142c54}
+#cards img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--deep)}
+#cards strong,#cards span{padding-inline:.8rem}
+#cards strong{font-size:1.02rem;line-height:1.4}
+#cards span{color:var(--muted);margin-top:auto;padding-bottom:.8rem;font-size:.92rem}
+@media(max-width:980px){
+ .layout{grid-template-columns:minmax(0,1fr)}
+ #lists{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #lists button{gap:.5rem;font-size:.92rem}
+ #cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:710px){
+ #lists,#cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #lists button{min-height:48px}
+ #cards{gap:.85rem}
+}
+@media(max-width:500px){
+ h1{margin-block:.2rem .9rem}
+ #lists{gap:.38rem}
+ #lists button{font-size:.9rem;padding:.35rem;gap:.4rem}
+ #lists img{width:28%;aspect-ratio:4/3}
+ .heading{gap:.45rem;padding:.7rem}
+ #current{font-size:1.1rem}
+ #channel{font-size:.88rem}
+ #external{font-size:.87rem;gap:.3rem;padding:.45rem}
+ #external svg{width:1rem}
+ #cards{gap:.8rem}
+ #cards strong,#cards span{padding-inline:.55rem;font-size:.92rem}
+}
+@media(max-width:335px){.heading{flex-wrap:wrap}#lists img{display:none}#cards{grid-template-columns:1fr}}
+#byLink{margin-top:1rem;padding:.9rem;border:1px solid var(--line);display:grid;gap:.5rem}
+#byLink label{font-weight:700}
+#byLink div{display:flex;gap:.5rem;flex-wrap:wrap}
+#byLink input{flex:1;min-width:0;min-height:44px;padding:0 .7rem;background:transparent;color:inherit;border:1px solid var(--line);font:inherit;border-radius:0}
+#byLink button{min-height:44px;padding:0 1rem;font-weight:700;border:1px solid var(--line);background:var(--accent);color:#0b1220;cursor:pointer;border-radius:0;font:inherit;font-weight:700}
+#byLink p{margin:0;min-height:1.2em;font-size:.9rem;opacity:.85}
+</style>
+</head>
+<body>
+<main>
+<h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h17M3 11h10M3 17h7"/><path d="M15 12v9l7-4.5z" fill="currentColor"/></svg>מרכז פלייליסטים ביוטיוב</h1>
+<div class="layout">
+<nav id="lists" aria-label="בחירת רשימת השמעה"></nav>
+<section id="player" aria-labelledby="current" tabindex="-1">
+<div class="heading">
+<div aria-live="polite"><h2 id="current"></h2><p id="channel"></p></div>
+<a id="external" target="_blank" rel="noopener">פתיחה ביוטיוב<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 4h7v7M20 4 9 15M9 5H4v15h15v-5"/></svg></a>
+</div>
+<iframe id="video" title="נגן יוטיוב" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</section>
+</div>
+<form id="byLink" autocomplete="off">
+<label for="linkBox">פלייליסט לפי קישור</label>
+<div><input id="linkBox" type="text" dir="ltr" inputmode="url" placeholder="https://youtube.com/playlist?list=..." maxlength="300"><button type="submit" id="linkGo">נגנו כאן</button></div>
+<p id="linkMsg" role="status"></p>
+</form>
+<section id="more" hidden aria-labelledby="moreHeading">
+<h2 id="moreHeading">עוד מהערוצים הרשמיים</h2>
+<div id="cards"></div>
+</section>
+</main>
+<script>
+(()=>{
+'use strict';
+// YouTube oEmbed metadata for the eight original playlist URLs, in the owner's order.
+const playlists=[
+ {id:'PLYPNPXYr6adIfIr2PwKaro1aY0UN9-zWy',title:'סרטים באורך מלא',channel:'ירמי קדושי , yarmi kadoshi',credit:'ירמי קדושי',thumbnail:'https://i.ytimg.com/vi/vPUsiH41fJU/hqdefault.jpg'},
+ {id:'PL_x5PdbAdqnAHHfgvbwQbODNxYzFnaJK6',title:'סרטים באורך מלא (מדובב)',label:'סרטים מדובבים',channel:'Indie Musicnauts',credit:'אינדי מיוזיקנאוטס',thumbnail:'https://i.ytimg.com/vi/-xBOwLmifBo/hqdefault.jpg'},
+ {id:'PLhvdZcZ0KMygmULKoJHDXxEHd9frDErUU',title:'סרטים מצויירים מדובב עברית',label:'מצוירים בעברית',channel:'nani vansovski - נני ונצובסקי',credit:'נני ונצובסקי',thumbnail:'https://i.ytimg.com/vi/Id0qsMP1s1k/hqdefault.jpg'},
+ {id:'PLLoktYYIv7_NeI0PP_v9P2xI_DKRf8RQG',title:'סרטים מתורגמים לעברית',label:'תרגום לעברית',channel:'daliya daliya',credit:'דליה דליה',thumbnail:'https://i.ytimg.com/vi/DF3E2Hj6OBk/hqdefault.jpg'},
+ {id:'PLxZgw2P09nO7HbMQMmmuOuJpBHanf6uSi',title:'סרטים לנוער',channel:'לימאי פאן',thumbnail:'https://i.ytimg.com/vi/tBMsfrKh_4A/hqdefault.jpg'},
+ {id:'PLK8altKlWTo0KGCf4Bgr7uHOLHq4MCcui',title:'יעקב קווירו סרטים ברוסית',label:'סרטים ברוסית',channel:'אברהם קווירו',thumbnail:'https://i.ytimg.com/vi/Jj2kaTFwzb8/hqdefault.jpg'},
+ {id:'PLJs3y0wlK0OoDNiUggiYZHoew1htsJDWs',title:'סרטים ישנים',channel:'סרטונים של???',thumbnail:'https://i.ytimg.com/vi/edNhsWysfKw/hqdefault.jpg'},
+ {id:'PLgGReyFWyAdHbK1l2uUYmtQLNWRN52FlI',title:'Lesbian Movies',translated:'סרטים לסביים',channel:"Malea's Madness",credit:'מאליאס מאדנס',thumbnail:'https://i.ytimg.com/vi/slqOY3ywDBc/hqdefault.jpg'}
+];
+const $=id=>document.getElementById(id);
+const cache='dp:playlist:official:1';
+const feed='https://meir136284.github.io/data/next/feed.json';
+const clean=value=>String(value||'').replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\p{Emoji_Modifier}\u200d\ufe0f\u20e3!！]/gu,'').replace(/\byes\b/gi,'יס').replace(/\bLIVE\b/gi,'בשידור חי').replace(/\s+/g,' ').trim();
+function image(src,lazy){
+ const img=document.createElement('img');
+ img.alt='';img.decoding='async';if(lazy)img.loading='lazy';
+ img.onerror=()=>img.remove();
+ img.src=src;
+ return img
+}
+let selected=null;
+function play(item,button,initial=false){
+ const isList=!!item.id;
+ const title=item.translated||item.title;
+ const player=$('video');
+ if(selected)selected.setAttribute('aria-pressed','false');
+ selected=button;button.setAttribute('aria-pressed','true');
+ $('current').textContent=title;
+ $('channel').textContent=item.credit||item.channel;
+ $('external').href=isList?'https://www.youtube.com/playlist?list='+item.id:'https://www.youtube.com/watch?v='+item.videoId;
+ player.title='נגן יוטיוב: '+title;
+ player.src='https://www.youtube-nocookie.com/embed/'+(isList?'videoseries?list='+item.id+'&':item.videoId+'?')+'playsinline=1'+(initial?'':'&autoplay=1');
+ if(!initial&&(!isList||window.innerWidth<=980)){
+  $('player').focus({preventScroll:true});
+  $('player').scrollIntoView({block:'start',behavior:'instant'})
+ }
+}
+playlists.forEach(item=>{
+ const button=document.createElement('button');
+ button.type='button';button.setAttribute('aria-pressed','false');button.setAttribute('aria-controls','player');
+ button.append(image(item.thumbnail,false),item.label||item.translated||item.title);
+ button.onclick=()=>play(item,button);
+ $('lists').append(button)
+});
+play(playlists[0],$('lists').firstElementChild,true);
+// a playlist the visitor pastes: only a YouTube playlist id is taken from the text, nothing else is loaded
+$('byLink').onsubmit=e=>{
+ e.preventDefault();
+ const m=String($('linkBox').value||'').match(/(?:[?&]list=|^\s*)((?:PL|UU|OL|FL|RD)[\w-]{10,60})/);
+ if(!m){$('linkMsg').textContent='לא מצאנו בקישור מזהה של פלייליסט. הדביקו קישור של פלייליסט מיוטיוב.';return}
+ $('linkMsg').textContent='';
+ play({id:m[1],title:'פלייליסט לפי קישור',channel:''},$('linkGo'))
+};
+$('lists').onkeydown=e=>{
+ const step={ArrowDown:1,ArrowLeft:1,ArrowUp:-1,ArrowRight:-1}[e.key];
+ if(!step&&e.key!=='Home'&&e.key!=='End')return;
+ e.preventDefault();
+ const buttons=[...$('lists').children];
+ const n=e.key==='Home'?0:e.key==='End'?buttons.length-1:(buttons.indexOf(e.target)+step+buttons.length)%buttons.length;
+ buttons[n].focus()
+};
+function newest(items){
+ const seen=new Set(),out=[];
+ if(!Array.isArray(items))return out;
+ const list=items.filter(x=>x&&x.duration>=600&&x.embeddable===true&&!x.ai&&!x.adult&&/[א-ת]/.test(x.title)&&x.source&&
+  /^[a-zA-Z0-9_-]{11}$/.test(x.videoId||'')&&Number.isFinite(Date.parse(x.publishedAt)))
+  .sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
+ for(const x of list){
+  if(seen.has(x.videoId))continue;
+  seen.add(x.videoId);
+  const thumbnail=/^https:\/\/(?:i\d?\.ytimg\.com|img\.youtube\.com)\//.test(x.thumbnail)?x.thumbnail:'https://i.ytimg.com/vi/'+x.videoId+'/hqdefault.jpg';
+  out.push({videoId:x.videoId,title:clean(x.title),source:clean(x.source),thumbnail,publishedAt:x.publishedAt,duration:x.duration,embeddable:true});
+  if(out.length===12)break
+ }
+ return out
+}
+function render(list){
+ if(!list.length)return;
+ const cards=document.createDocumentFragment();
+ for(const row of list){
+  const button=document.createElement('button'),title=document.createElement('strong'),channel=document.createElement('span');
+  button.type='button';button.setAttribute('aria-pressed','false');button.setAttribute('aria-controls','player');
+  title.textContent=row.title;channel.textContent=row.source;
+  button.append(image(row.thumbnail,true),title,channel);
+  button.onclick=()=>play({...row,channel:row.source},button);
+  cards.append(button)
+ }
+ $('cards').replaceChildren(cards);$('more').hidden=false
+}
+async function refresh(){
+ let old=[];
+ try{old=newest(JSON.parse(localStorage.getItem(cache)))}catch{}
+ if(old.length)render(old);
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+ try{
+  const response=await fetch(feed,{credentials:'omit',signal:controller.signal});
+  if(!response.ok)return;
+  const fresh=newest((await response.json()).items);
+  if(!fresh.length)return;
+  try{localStorage.setItem(cache,JSON.stringify(fresh))}catch{}
+  if(!$('cards').contains(document.activeElement)&&!$('cards').contains(selected))render(fresh)
+ }catch{}finally{clearTimeout(timer)}
+}
+refresh()
+})();
+</script>
+</body>
+</html>

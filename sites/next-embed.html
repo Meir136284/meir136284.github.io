@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Drive Play | צפייה חופשית</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23b60e1a' d='M0 0H32V32H0Z'/%3E%3Cpath fill='white' d='M3 5h9l18 11-18 11H3l17-11zM3 10l9 6-9 6z'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#060A13;--panel:#101828;--raised:#17223A;--line:rgba(148,163,184,.28);--ink:#EAF0FA;--soft:#a8b6ce;--accent:#84b4ff;--primary:#1A5FE0;--watch:#C8150F;--gap:clamp(14px,3vw,44px);font:100%/1.55 Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+:root.contrast{--bg:black;--panel:black;--raised:black;--line:white;--ink:white;--soft:white;--accent:#fff;--primary:#003797;--watch:#a00000}
+*{box-sizing:border-box;border-radius:0;min-width:0}
+body,h1,h2,h3,p,form,fieldset{margin:0}
+body,dialog{background:var(--bg);color:var(--ink);overflow-wrap:anywhere}
+button,a,input,textarea,select{font:inherit;color:inherit}
+input,textarea,select,fieldset,button,dialog{background:var(--panel);border:1px solid var(--line);padding:.55rem .85rem}
+input,textarea,select,button,a{max-width:100%;min-height:44px}
+label{display:grid;gap:.3rem;font-weight:600}
+label input,label select,textarea{font-weight:400}
+button,a{display:inline-flex;align-items:center;justify-content:center;gap:.48rem;cursor:pointer;font-weight:600}
+a{color:var(--accent);text-underline-offset:4px}
+button:hover,a:hover{color:var(--accent);border-color:var(--accent)}
+button:disabled{opacity:.65;cursor:wait}
+.primary{background:var(--primary);color:white;border-color:transparent}
+.primary:hover{background:#124cb8;color:white}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+.skip{position:absolute;top:-120px;right:16px;padding:.5rem;background:var(--panel);z-index:2}
+.skip:focus{top:0}
+header{border-bottom:1px solid var(--line);background:#0B1220}
+.embedded .brand,.embedded #legal{display:none}
+.embedded .identity:not(:has(#supporter:not([hidden]))){display:none}
+.wrap{max-width:1520px;margin:auto;padding-inline:var(--gap)}
+.row,nav,.tools,.filters,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
+header>.row{min-height:78px;gap:1rem 2rem}
+nav{align-self:stretch;gap:.3rem}
+nav a{padding:.5rem .85rem;line-height:1.3}
+nav svg{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav a,.brand{text-decoration:none;color:var(--soft);border-bottom:3px solid transparent}
+nav a[aria-current]{border-color:#2F7BFF;color:white;background:var(--primary)}
+.brand{font:bold 1.45rem Arial;letter-spacing:-.04em;color:var(--ink);white-space:nowrap}
+.brand svg{width:34px;height:34px;color:var(--accent)}
+.identity{display:grid;justify-items:start}
+#supporter{font-size:.8rem;font-weight:700;background:var(--primary);color:white;line-height:1.5;padding:.1rem .5rem}
+.tools{margin-inline-start:auto}
+.flat{padding:.3rem .5rem;background:none;border-color:transparent;color:var(--soft)}
+svg{width:1.3em;height:1.3em;flex:none;vertical-align:middle}
+main{padding-block:clamp(24px,3vw,48px) 80px}
+h1,h2,h3{line-height:1.22;text-wrap:pretty}
+h1{font-size:clamp(1.86rem,3.2vw,3.25rem);letter-spacing:-.03em}
+h2{font-size:clamp(1.4rem,2vw,2.1rem)}
+h3{font-size:1.15rem}
+.between{justify-content:space-between}
+.muted,small,time{color:var(--soft)}
+.accent,[aria-pressed=true]{color:var(--accent)}
+.stack{display:grid;gap:1rem}
+.block{margin-block-start:1.6rem}
+.filters{align-items:end;margin-block:1.3rem}
+.filters label{flex:1 1 9rem}
+.filters .query{flex:4 1 16rem}
+.notice{background:var(--panel);border-right:3px solid var(--accent);padding:1rem;margin-block:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:1.8rem 1.25rem;margin-top:1.2rem}
+article{display:flex;flex-direction:column;gap:.65rem;background:var(--panel);border:1px solid var(--line)}
+.grid article{content-visibility:auto;contain-intrinsic-size:auto 315px}
+.grid .details{padding-inline:.85rem}
+.grid article:hover{background:var(--raised)}
+.more{margin-top:1rem;width:100%;min-height:48px;background:var(--panel);color:var(--accent)}
+.cover{display:grid;position:relative;isolation:isolate;place-items:center;aspect-ratio:16/9;background:var(--panel);padding:0;border:0;overflow:hidden;width:100%;color:var(--soft)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover i,.cover b{position:absolute;background:#000c;color:white;padding:.15rem .42rem;font:600 .85rem/1.5 Arial;bottom:.5rem;left:.5rem}
+.cover i{left:auto;right:.5rem}
+.cover .play{z-index:1;color:white;background:#000c;padding:.55rem;display:flex}
+.cover:hover .play{background:var(--primary)}
+.details{display:flex;flex-direction:column;gap:.5rem;flex:1}
+.details h3 button{display:block;padding:0;border:0;background:none;text-align:start;min-height:0;line-height:1.4}
+.actions{gap:.18rem;margin-top:auto;font-size:.93rem;padding-bottom:.3rem}
+.actions button:last-child{margin-inline-start:auto}
+.feature{display:grid;grid-template-columns:1.35fr 1fr;direction:ltr;align-items:center;border:none;background:var(--panel);gap:0;margin-top:1.6rem}
+.feature .details{direction:rtl;padding:clamp(18px,2.5vw,40px);gap:.8rem}
+.feature h3{font-size:clamp(1.6rem,2.25vw,2.6rem)}
+.feature .play{padding:1rem;background:#060a13cc;font-size:1.5rem}
+.feature .actions .primary{background:var(--watch)}
+.feature .actions{padding:0}
+.feature .description{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+dialog{margin:auto;width:min(92%,34rem);max-height:92dvh;padding:1.2rem;background:var(--bg)}
+dialog::backdrop{background:#000c}
+#player{width:min(95%,62rem)}
+iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:black}
+.plans{display:flex;flex-wrap:wrap;gap:1rem}
+.plans label{display:flex;align-items:center;gap:1rem;flex:1 1 10rem;padding:1rem;background:var(--panel);border:1px solid var(--line);cursor:pointer}
+.plans label:has(:checked){border-color:var(--accent)}
+input[type=radio]{appearance:none;-webkit-appearance:none;border-radius:0;min-height:auto;width:1.3rem;height:1.3rem;padding:0;margin:0;border:2px solid var(--soft);background:transparent;box-shadow:inset 0 0 0 3px var(--panel)}input[type=radio]:checked{border-color:var(--accent);background:var(--accent)}
+.plans b{font-size:1.75rem;display:block}
+.columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:var(--gap);align-items:start}
+.compare{display:grid;grid-template-columns:1fr 1fr;background:var(--line);gap:1px;border:1px solid var(--line)}
+.compare>div{padding:clamp(.8rem,2vw,1.35rem);background:var(--panel)}
+.compare h2{font-size:1.35rem}
+.compare ul{padding-inline-start:1.3rem;margin:.75rem 0 0}
+.compare li+li{margin-top:.3rem}
+.compare li::marker{color:var(--accent)}
+@media(max-width:560px){.compare{grid-template-columns:1fr}}
+.panel{padding:1.2rem;background:var(--panel);border-top:2px solid var(--accent)}
+.panel input,.panel select,.panel textarea{background:var(--bg)}
+.status:empty{display:none}
+.status{color:var(--accent);margin-block:.8rem}
+#bankData{white-space:pre-wrap;user-select:all}
+@media(max-width:1260px){header>.row{padding-top:.6rem;gap:.5rem}nav{order:3;width:100%;gap:.35rem 1.2rem}.feature{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.feature{display:flex}.feature .details{width:100%}.tools{gap:0}.tools button{padding:.4rem}.tools span{display:none}.brand{font-size:1.22rem}nav{display:grid;grid-template-columns:1.25fr 1fr;font-size:.93rem;gap:.15rem .6rem}nav a{text-align:center}.filters button{flex:auto}.cover .play{padding:.6rem;font-size:1rem}.feature h3{font-size:1.45rem}.feature .details{padding:1rem}.actions{gap:0}.filters .query{flex-basis:100%}.grid{gap:1.4rem 1rem}}
+@media(max-width:1400px){header>.row{padding-top:.5rem;gap:.5rem}nav{width:100%;order:3;gap:.35rem}nav a{flex:auto}.embedded nav{order:0;width:auto;flex:1}.embedded header>.row{padding-block:.45rem}}
+@media(max-width:1080px){.embedded nav{order:3;width:100%;flex-basis:100%}.embedded header>.row{padding-bottom:0}}
+@media(max-width:760px){
+ nav,.embedded nav{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.3rem}
+ nav a{background:var(--panel);padding:.5rem .35rem;font-size:.9rem;gap:.4rem;min-height:56px;text-align:right;justify-content:start}
+ nav a[dir=ltr]{direction:rtl}nav svg{width:1.22rem;height:1.22rem}
+ .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+ .filters .query,.filters button:not(#lookup button){grid-column:1/-1}
+ input,select,textarea{width:100%;padding:.55rem}
+ input,select,button{min-height:46px}
+ .tools{gap:.4rem}
+ .tools button{padding:.5rem .6rem}
+ main{padding-top:1.1rem}
+ .grid .details{padding-inline:.7rem}
+ .feature .actions{gap:.25rem}
+ .feature .actions .primary{flex:auto}
+ .plans{gap:.4rem}
+ .plans label{flex:1 1 5rem;padding:.5rem;gap:.3rem;flex-direction:column;text-align:center}
+ .plans b{font-size:1.28rem}
+ .plans input[type=radio]{min-height:1rem}
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">דילוג לתוכן</a>
+<header><div class="wrap row">
+<div class="identity"><a class="brand" dir="ltr" href="#daily"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M1 3h11l20 13-20 13H1l20-13zM1 9l11 7-11 7z"/></svg>Drive Play</a>
+<strong id="supporter" hidden>תומך DrivePlay Pro</strong></div>
+<nav aria-label="ניווט ראשי">
+<a href="#daily"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h17v8M3 4v14h7M8 8l5 3-5 3z"/><circle cx="16.5" cy="16" r="3.5"/><path d="m19 18.5 3 3"/></svg>עדכוני יוטיוב וחיפוש</a>
+<a href="#ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v11H3zM3 10 2 5l18-3 1 5zM7 5l3 4m3-5 3 4m-6 5 5 2.5-5 2.5z"/></svg>קולנוע AI</a>
+<a href="#mine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h15v7M4 3v18l6-4"/><circle cx="16" cy="16" r="6"/><path d="M16 13v3l2 1"/></svg>הרשימה שלי והמשך צפייה</a>
+<a href="#pro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 5 4 4-8 4 8 5-4-2 11H5zM5 21h14"/></svg><bdi>DrivePlay Pro</bdi></a>
+</nav>
+<div class="tools"><a id="legal" href="https://meir136284.github.io/legal/" target="_blank" rel="noopener">תקנון</a><button class="flat" id="request">בקשת תוכן</button><button id="access" aria-label="נגישות">Aa <span>נגישות</span></button></div>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+<div id="memory" class="notice" hidden role="status">האחסון במכשיר חסום. הנתונים יישמרו בזיכרון רק כל עוד הדף פתוח.</div>
+<div id="syncState" role="status" class="status"></div>
+<section id="daily">
+<div class="row between"><h1>מה רואים היום?</h1><time id="updated"></time></div>
+
+</section>
+<section id="search">
+
+<form id="lookup" class="filters">
+<label class="query">מה לחפש?<input name="q" type="search" dir="auto" placeholder="שם סרט, סדרה, ערוץ או נושא" required maxlength="128"></label>
+<label>שפה<select name="lang"><option value="">זיהוי אוטומטי</option><option value="he">עברית</option><option value="en">אנגלית</option><option value="ar">ערבית</option><option value="ru">רוסית</option><option value="es">ספרדית</option><option value="fr">צרפתית</option><option value="hi">הינדי</option><option value="ja">יפנית</option><option value="ko">קוריאנית</option><option value="de">גרמנית</option><option value="it">איטלקית</option><option value="pt">פורטוגזית</option><option value="tr">טורקית</option></select></label>
+<label>סוג<select name="type"><option value="all">הכול</option><option value="video">סרטון</option><option value="playlist">רשימת השמעה</option></select></label>
+<label>משך<select name="duration"><option value="any">כל אורך</option><option value="short">עד 4 דקות</option><option value="medium">מעל 4 ועד 20 דקות</option><option value="long">מעל 20 דקות</option></select></label>
+<button class="primary">חיפוש</button></form>
+<div id="results" aria-live="polite"></div><div id="dailyContent" aria-live="polite"></div>
+</section>
+<section id="ai" hidden>
+<div class="row between"><h1>קולנוע AI</h1><button id="submitSource">הצעת יצירה</button></div>
+<form id="aiFilters" class="filters"><label>ז׳אנר<select name="genre"><option value="">כל הז׳אנרים</option></select></label><label>כלי יצירה<select name="tool"><option value="">כל הכלים</option></select></label><button type="reset">איפוס</button></form>
+<div id="sections" class="row" role="group" aria-label="מעבר למדור"></div>
+<div id="cinema" aria-live="polite"></div>
+</section>
+<section id="mine" hidden>
+<h1>הרשימה שלי</h1>
+<p class="muted">שמירה במכשיר זמינה בחינם. <a href="#pro">סנכרון בין מכשירים עם DrivePlay Pro</a></p>
+<div id="library"></div>
+</section>
+<section id="pro" hidden class="stack">
+<h1 dir="ltr" style="text-align:right">DrivePlay Pro</h1>
+<p><strong>כל הצפייה נשארת בחינם.</strong> הסרטונים שייכים ליוצרים שלהם, ולכן אין סרטון שנעול למנויים בלבד. התשלום הוא על השירותים הנוספים.</p>
+<div class="compare">
+<div><h2>חינם</h2><ul>
+<li>צפייה בכל הסרטונים</li>
+<li>עדכוני יוטיוב יומיים וקולנוע AI</li>
+<li>חיפוש חי במסגרת המכסה היומית המשותפת</li>
+<li>שמירת הרשימה והמשך הצפייה במכשיר הזה</li>
+</ul></div>
+<div><h2 class="accent">DrivePlay Pro</h2><ul>
+<li>כל מה שכלול בחינם</li>
+<li>סנכרון הרשימה ומיקום הצפייה בענן בין מכשירים באמצעות קוד אישי</li>
+<li>חיפושים חיים נוספים מעבר למכסה הציבורית היומית, עד למיצוי המכסה הנוספת</li>
+<li>סינון התוצאות שכבר נטענו לפי ערוץ ולפי מועד הפרסום ב־7, 30 או 365 הימים האחרונים, ללא חיפוש נוסף</li>
+<li>עדיפות בבקשות תוכן</li>
+<li>תג ״תומך DrivePlay Pro״ בראש הדף לאחר כניסה</li>
+</ul></div>
+</div>
+<p>התשלום חד־פעמי לתקופה שנבחרה ואינו מתחדש אוטומטית.</p>
+<div><h2>איך מצטרפים</h2>
+<ol><li>בוחרים תקופה ומשלמים בהעברה בנקאית או בביט.</li>
+<li>שולחים בקשה לאישור התשלום בטופס שלמטה.</li>
+<li>מקבלים קוד אישי אחרי שהתשלום אושר.</li></ol></div>
+<div class="columns">
+<form id="purchase" class="stack">
+<h2>בחירת תקופה</h2>
+<div class="plans">
+<label><input name="plan" type="radio" value="30" checked><span>30 ימים<b>12 ₪</b></span></label>
+<label><input name="plan" type="radio" value="90"><span>90 ימים<b>29 ₪</b></span></label>
+<label><input name="plan" type="radio" value="365"><span>שנה<b>79 ₪</b></span></label>
+</div>
+<p id="payStatus" role="status">בודק אם ניתן לשלם כעת…</p>
+<div id="payFields" class="stack" hidden>
+<label>אמצעי תשלום<select name="method"></select></label>
+<div class="row between panel"><bdi id="bankData"></bdi><button type="button" id="copy">העתקת פרטים</button></div><div id="bankFields" class="stack"></div>
+<p id="amount"></p>
+<label>טלפון או דוא״ל לקבלת קוד<input name="contact" dir="auto" required maxlength="120" autocomplete="email"></label>
+<label>אסמכתה או הערה, ללא פרטי כרטיס<input name="note" maxlength="300"></label>
+<button class="primary">שילמתי, שליחת בקשה לאישור</button>
+</div><p role="status" class="status"></p>
+</form>
+<div class="panel stack">
+<form id="login" class="stack">
+<h2>כבר שילמת וקיבלת קוד?</h2>
+<label>הקוד האישי שקיבלת<input name="key" type="password" dir="ltr" required autocomplete="current-password" maxlength="128"></label>
+<p class="muted">הקוד אישי ופועל בעד 3 מכשירים. אין להעביר אותו לאחרים.</p>
+<button class="primary">כניסה וסנכרון</button><p class="status" role="status"></p>
+</form>
+<div id="member" class="stack" hidden><h2>חשבון DrivePlay Pro</h2><p id="expiry"></p><button id="syncNow">סנכרון עכשיו</button><button id="priority">בקשת תוכן בעדיפות</button><button id="logout">התנתקות במכשיר הזה</button></div>
+</div>
+</div>
+</section>
+</main>
+<dialog id="accessPanel" aria-labelledby="accessTitle">
+<div class="stack"><div class="row between"><h2 id="accessTitle">נגישות</h2><button data-close>סגירה</button></div>
+<label>גודל טקסט<select id="scale"><option>100%</option><option>125%</option><option>150%</option><option>175%</option><option>200%</option></select></label>
+<button id="contrast" aria-pressed="false">ניגודיות גבוהה</button>
+<p>למעבר בין פעולות השתמשו במקש Tab. לסגירת חלון לחצו על Esc.</p></div>
+</dialog>
+<dialog id="player" aria-labelledby="filmName"><div class="stack">
+<div class="row between"><h2 id="filmName" dir="auto"></h2><button data-close>סגירה</button></div>
+<div id="screen"></div><div id="filmInfo" class="stack"></div>
+</div></dialog>
+<dialog id="contactDialog" aria-labelledby="contactTitle"><form class="stack" id="contactForm">
+<div class="row between"><h2 id="contactTitle"></h2><button type="button" data-close>סגירה</button></div>
+<p id="subject" dir="auto"></p>
+<label>פרטים<textarea name="text" dir="auto" rows="4" required minlength="3" maxlength="1000"></textarea></label>
+<label>קישור למקור<input type="url" name="url" dir="ltr" maxlength="1000"></label>
+<label>טלפון או דוא״ל לחזרה, לא חובה<input name="contact" dir="auto" maxlength="120"></label>
+<button class="primary">שליחה</button><p class="status" role="status"></p></form></dialog>
+<noscript>לצפייה בתכנים יש להפעיל JavaScript בדפדפן.</noscript>
+<script>
+'use strict';
+const EMBED = window.DP_EMBED===1 || location.protocol==='about:';
+document.documentElement.classList.toggle('embedded',EMBED);
+const $=id=>document.getElementById(id);
+const apiBase=String(window.DP_WORKER||(EMBED?'https://drive-play-feed.mamimonanat.workers.dev':location.origin)).replace(/\/+$/,'');
+const feedMirror=window.DP_FEED_MIRROR||'https://meir136284.github.io/data/next/feed.json';
+const unavailable='השירות אינו זמין כרגע ברשת הזאת';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const secure=u=>{try{let a=new URL(u);return a.protocol==='https:'?a.href:''}catch{return ''}};
+const remote=u=>'<a target="_blank" rel="noopener" href="'+esc(secure(u))+'">';
+const date=(n,withTime=false)=>Number.isFinite(new Date(n).getTime())?new Date(n).toLocaleString('he-IL',{dateStyle:'medium',...(withTime?{timeStyle:'short'}:{})}):'';
+const duration=v=>[Math.floor(v/3600)||null,Math.floor(v%3600/60),Math.floor(v%60)].filter(x=>x!==null).map((v,i)=>i?String(v).padStart(2,'0'):v).join(':');
+const kind={movie:'סרטים',series:'סדרות',short:'סרטים קצרים',botflix:'Botflix',doc:'תעודה',anime:'אנימה'};
+const genres=new Map(Object.entries({fantasy:'פנטזיה',crime:'פשע',action:'פעולה',documentary:'תעודה',comedy:'קומדיה',horror:'אימה',parody:'פרודיה',drama:'דרמה',reality:'מציאות',mystery:'מסתורין',romance:'רומנטיקה',thriller:'מתח',adventure:'הרפתקאות',animation:'אנימציה','science fiction':'מדע בדיוני','sci-fi':'מדע בדיוני'}));
+const genreName=v=>genres.get(String(v).toLowerCase())||v;
+const play='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2v20l16-10z"/></svg>';
+const bookmark='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3H19V21L12 16L5 21Z"/></svg>';
+const data=f=>Object.fromEntries(new FormData(f));
+let pageDevice='';
+function deviceId(){
+ if(pageDevice)return pageDevice;
+ try{
+  const saved=localStorage.getItem('dp6:device');
+  if(/^[0-9a-f]{32}$/.test(saved||''))return pageDevice=saved
+ }catch{$('memory').hidden=false}
+ pageDevice=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+ try{localStorage.setItem('dp6:device',pageDevice)}catch{$('memory').hidden=false}
+ return pageDevice
+}
+async function api(path,body,token,keepalive=false){
+ if(body&&(path==='/pro/verify'||path==='/pro/sync'))body={...body,device:deviceId()};
+ const headers=body?{'Content-Type':'application/json'}:{};
+ if(token)headers.Authorization='Bearer '+token;
+ const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),EMBED&&path!=='/feed/daily'?9000:30000);
+ let r,v;
+ try{
+  r=await fetch(apiBase+path,{headers,method:body?'POST':'GET',body:body?JSON.stringify(body):undefined,signal:ctl.signal,keepalive});
+  try{v=await r.json()}catch{if(r.status===429)v={};else throw Error()}
+ }
+ catch{throw Error(unavailable)}
+ finally{clearTimeout(timeout)}
+ if(!r.ok||v?.ok===false){
+  const e=Error(/[א-ת]/.test(v?.error)?v.error:unavailable);e.status=r.status;
+  if(r.status===429){
+   const header=r.headers?.get?.('Retry-After')||'60';
+   e.retryAt=Math.max(Date.now()+1000,/^\d+$/.test(header)?Date.now()+Number(header)*1000:Date.parse(header)||Date.now()+60000)
+  }
+  throw e
+ }
+ return v
+}
+function retry(el,e,fn){
+ el.innerHTML='<div class="notice row">'+esc(e.message)+' <button>ניסיון נוסף</button></div>';
+ el.querySelector('button').onclick=fn
+}
+function store(name,value){
+ try{
+  if(value===undefined)return JSON.parse(localStorage.getItem('dp6:'+name));
+  if(value===null)localStorage.removeItem('dp6:'+name);else localStorage.setItem('dp6:'+name,JSON.stringify(value))
+ }catch{$('memory').hidden=false}
+}
+let pref=store('prefs')||{},key=store('key')||'',records=store('library')||[],active='',syncTimer,syncBusy=false,pending='';
+const progressInterval=5*60*1000;
+let nextProgress=Number(store('nextProgress'))||0,retryAt=Number(store('retryAt'))||0;
+let progressDirty=records.some(r=>r.watched),marksDirty=false;
+function scheduleMarks(){
+ clearTimeout(syncTimer);
+ if(key)syncTimer=setTimeout(()=>sync('marks'),Math.min(2147483647,Math.max(1800,retryAt-Date.now()+100)))
+}
+function flushProgress(){
+ if(!key)return;
+ if(progressDirty&&Date.now()>=nextProgress&&Date.now()>=retryAt)sync('progress');
+ else if(marksDirty&&document.visibilityState==='hidden'&&Date.now()>=retryAt)sync('marks')
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushProgress()});
+window.addEventListener('pagehide',flushProgress);
+function appearance(){
+ const root=document.documentElement;
+ root.classList.toggle('contrast',!!pref.contrast);
+ $('contrast').setAttribute('aria-pressed',String(!!pref.contrast));
+ $('scale').value=pref.scale||'100%';root.style.fontSize=$('scale').value;store('prefs',pref)
+}
+appearance();
+$('access').onclick=()=>$('accessPanel').showModal();
+$('scale').onchange=e=>{pref.scale=e.target.value;appearance()};
+$('contrast').onclick=()=>{pref.contrast=!pref.contrast;appearance()};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.querySelector('.skip').onclick=e=>{e.preventDefault();$('main').focus()};
+const idOf=x=>String(x.playlistId||x.videoId||x.id||x.url);
+const entry=x=>records.find(r=>r.id===idOf(x));
+const valid=x=>x&&x.title&&secure(x.url);
+// titles and descriptions come from the channels; pictographs and exclamation marks are not shown on this site
+const tidy=t=>String(t||'').replace(/[\p{Extended_Pictographic}\ufe0f\u200d]/gu,'').replace(/!+/g,'').replace(/[ \t]{2,}/g,' ').trim();
+function remember(x,changes){
+ const item={};for(const k of ['id','title','source','sourceUrl','creator','genre','tools','url','thumbnail','duration','kind','category','videoId','playlistId','ai','embeddable','adult','seriesTitle','episode'])if(x[k]!=null)item[k]=x[k];
+ const id=idOf(x),time=Date.now();
+ const record={...entry(x),id,item,...changes,time};
+ if('seconds' in changes)record.watched=time;
+ if('saved' in changes)record.marked=time;
+ records=[record,...records.filter(r=>r.id!==id)];
+ store('library',records);
+ if('seconds' in changes)progressDirty=true;
+ if('saved' in changes){marksDirty=true;scheduleMarks()}
+}
+let badgeTimer;
+function account(expiry){
+ clearTimeout(badgeTimer);
+ const wasHidden=$('supporter').hidden;
+ $('supporter').hidden=!key||!(expiry>Date.now());
+ if(wasHidden!==$('supporter').hidden&&$('refine'))setupRefinements();
+ if(!$('supporter').hidden)badgeTimer=setTimeout(()=>expiry>Date.now()?account(expiry):logout(),Math.min(2147483647,expiry-Date.now()));
+ $('member').hidden=!key;$('login').hidden=!!key;
+ $('expiry').textContent=key&&expiry?'בתוקף עד '+date(expiry,true):'';
+}
+function logout(){clearTimeout(syncTimer);pending='';key='';store('key',null);account();$('syncState').textContent=''}
+async function sync(mode='manual'){
+ if(!key)return;
+ if(mode==='progress'&&(!progressDirty||Date.now()<nextProgress))return;
+ if(mode==='marks'&&!marksDirty)return;
+ if(Date.now()<retryAt){
+  $('syncState').textContent='הסנכרון מושהה עד '+date(retryAt,true);
+  if(marksDirty)scheduleMarks();
+  return
+ }
+ if(syncBusy){if(!pending||mode==='progress')pending=mode;return}
+ syncBusy=true;const token=key,keepalive=mode==='progress'||document.visibilityState==='hidden';
+ try{
+  const {data:cloud,expiresAt}=await api('/pro/sync',{key:token},null,keepalive);
+  if(token!==key)return;
+  account(expiresAt);
+  const merged=new Map();
+  for(const r of Array.isArray(cloud?.records)?cloud.records:[]){
+   if(!valid(r?.item)||r.id!==idOf(r.item))continue;
+   merged.set(r.id,{...r});
+   let local=entry(r.item);
+   if(!local){records.push(r);continue}
+   if(r.watched>(local.watched||0))Object.assign(local,{watched:r.watched,seconds:r.seconds});
+   if(r.marked>(local.marked||0))Object.assign(local,{marked:r.marked,saved:r.saved});
+   local.time=Math.max(local.time,r.time)
+  }
+  records.sort((a,b)=>b.time-a.time);
+  store('library',records);updateMarks();if(active==='mine')library();
+  // A bookmark write must not piggyback a more recent playback position.
+  let changed=false,wroteProgress=false;
+  const allowProgress=mode==='progress'&&Date.now()>=nextProgress;
+  for(const r of records){
+   const out=merged.get(r.id)||{id:r.id,item:r.item};
+   const mark=r.marked>(out.marked||0),watch=allowProgress&&r.watched>(out.watched||0);
+   if(!mark&&!watch)continue;
+   if(mark)Object.assign(out,{saved:r.saved,marked:r.marked});
+   if(watch){Object.assign(out,{seconds:r.seconds,watched:r.watched});wroteProgress=true}
+   out.time=Math.max(out.marked||0,out.watched||0);
+   merged.set(r.id,out);changed=true
+  }
+  const payload={key:token,data:{records:[...merged.values()]}};
+  if(changed&&new TextEncoder().encode(JSON.stringify(payload)).length>63000)throw Error('הרשימה גדולה מדי לסנכרון. היא נשמרה במכשיר בלבד.');
+  if(changed)await api('/pro/sync',payload,null,keepalive);
+  if(wroteProgress){nextProgress=Date.now()+progressInterval;store('nextProgress',nextProgress)}
+  if(token!==key)return;
+  marksDirty=records.some(r=>r.marked>(merged.get(r.id)?.marked||0));
+  progressDirty=records.some(r=>r.watched>(merged.get(r.id)?.watched||0));
+  if(key===token)$('syncState').textContent='סונכרן ב־'+date(Date.now(),true)
+ }catch(e){
+  if(key===token){
+   if(e.status===401||e.status===403)logout();
+   if(e.status===429){
+    retryAt=e.retryAt;store('retryAt',retryAt);
+    if(marksDirty)scheduleMarks()
+   }
+   $('syncState').textContent='הסנכרון לא הושלם. '+e.message
+  }
+ }
+ finally{syncBusy=false;if(pending){const queued=pending;pending='';sync(queued)}}
+}
+$('logout').onclick=logout;
+$('syncNow').onclick=()=>{$('syncState').textContent='מסנכרן…';sync()};
+const items=new Map();
+function credit(x){
+ const metadata=[x.creator||x.source,x.creator&&x.source!==x.creator?x.source:null,genreName(x.genre),...(Array.isArray(x.tools)?x.tools:[]),x.publishedAt?date(x.publishedAt):null].filter(Boolean);
+ const age=x.adult===true?'<strong class="accent"><bdi dir="ltr">18+</bdi> · נפתח ביוטיוב</strong>':'';
+ return age+'<div class="muted">'+metadata.map(v=>'<bdi>'+esc(v)+'</bdi>').join(' · ')+'</div>'
+}
+function actions(x,feature=false){
+ const id=esc(idOf(x)),s=entry(x)?.saved;
+ return '<div class="actions">'+(feature?'<button data-open="'+id+'" class="primary">'+play+' לצפייה</button>':'')+'<button class="flat" data-save="'+id+'" aria-pressed="'+!!s+'">'+bookmark+(s?'הסרה':'שמירה')+'</button><button class="flat" data-report="'+id+'">דיווח</button></div>'
+}
+function updateMarks(){
+ document.querySelectorAll('[data-save]').forEach(el=>{
+  const saved=!!entry(items.get(el.dataset.save))?.saved;
+  el.setAttribute('aria-pressed',String(saved));el.innerHTML=bookmark+(saved?'הסרה':'שמירה')
+ })
+}
+function card(x,feature=false){
+ items.set(idOf(x),x);
+ const id=esc(idOf(x)),name=esc(tidy(x.title)+(x.episode?' · פרק '+x.episode:'')),thumb=secure(x.thumbnail),pos=entry(x)?.seconds;
+ return '<article'+(feature?' class="feature"':'')+'><button class="cover" data-open="'+id+'" aria-label="צפייה: '+name+'">'+
+ (thumb?'<img alt="" loading="'+(feature?'eager':'lazy')+'" src="'+esc(thumb)+'">':'')+
+ '<span class="play">'+play+'</span>'+(Number(x.duration)>0?'<b dir="ltr">'+duration(Number(x.duration))+'</b>':'')+
+ (pos>0?'<i dir="rtl">המשך מ־<bdi>'+duration(pos)+'</bdi></i>':'')+
+ '</button><div class="details">'+(feature?'<strong class="accent">מהעדכון האחרון</strong>':'')+
+ '<h3><button data-open="'+id+'" dir="auto">'+name+'</button></h3>'+credit(x)+
+ (feature&&x.description?'<p class="description" dir="auto">'+esc(tidy(x.description))+'</p>':'')+actions(x,feature)+'</div></article>'
+}
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
+let rowNumber=0;
+const pageSize=8;
+function grid(list){
+ const id='row'+(++rowNumber);
+ let count=Math.min(pageSize,list.length);
+ const more=list.length>count;
+ if(more)queueMicrotask(()=>{
+  const row=$(id),button=$(id+'more');
+  if(!row||!button)return;
+  button.onclick=()=>{
+   const start=count;
+   count=Math.min(count+pageSize,list.length);
+   row.insertAdjacentHTML('beforeend',list.slice(start,count).map(x=>card(x)).join(''));
+   if(count===list.length)button.remove();
+   row.children[start]?.querySelector('button')?.focus()
+  }
+ });
+ return '<div class="grid" id="'+id+'">'+list.slice(0,count).map(x=>card(x)).join('')+'</div>'+
+  (more?'<button class="more" id="'+id+'more" aria-controls="'+id+'">הצגת עוד</button>':'')
+}
+function group(title,list,empty='אין כרגע תכנים להצגה.'){
+ return '<div class="block"><h2>'+esc(title)+'</h2>'+(list.length?grid(list):'<p class="muted">'+esc(empty)+'</p>')+'</div>'
+}
+function libraryFocus(button=document.activeElement){
+ const root=$('library');
+ if(!root.contains(button)||!button.matches('button'))return null;
+ const block=button.closest('.block'),card=button.closest('article');
+ return {group:[...root.children].indexOf(block),index:[...block.querySelectorAll('article')].indexOf(card),
+  id:card.querySelector('[data-open]').dataset.open,control:[...card.querySelectorAll('button')].indexOf(button)}
+}
+function library(focus=libraryFocus()){
+ const saved=records.filter(r=>r.saved).sort((a,b)=>b.marked-a.marked).map(r=>r.item);
+ const resume=records.filter(r=>r.seconds>0).sort((a,b)=>b.watched-a.watched).map(r=>r.item);
+ $('library').innerHTML=group('המשך צפייה',resume,'סרטונים שצפית בהם כאן יופיעו לאחר תחילת הניגון.')+group('תכנים ששמרתי',saved,'לחיצה על שמירה ליד סרט תוסיף אותו לרשימה.');
+ if(!focus||document.querySelector('dialog[open]'))return;
+ const block=$('library').children[focus.group],cards=[...block.querySelectorAll('article')];
+ const card=cards.find(el=>el.querySelector('[data-open]').dataset.open===focus.id)||cards[Math.min(focus.index,cards.length-1)];
+ const target=card?.querySelectorAll('button')[focus.control]||block.querySelector('h2');
+ if(!card)target.tabIndex=-1;
+ target.focus()
+}
+let current,frame,tick,playerReturn;
+function watch(x,restart=false){
+ current=x;const pos=restart?0:Number(entry(x)?.seconds)||0;
+ $('filmName').textContent=tidy(x.title)+(x.episode?' · פרק '+x.episode:'');
+ const vid=x.adult!==true&&x.embeddable!==false&&/^[\w-]{11}$/.test(x.videoId)?x.videoId:'';
+ const target=new URL(x.url);
+ if(vid&&pos&&/(^|\.)youtube\.com$/.test(target.hostname))target.searchParams.set('t',pos+'s');
+ const info=$('filmInfo');
+ info.innerHTML=credit(x)+(x.description?'<p dir="auto">'+esc(tidy(x.description))+'</p>':'')+
+ '<div class="row">'+remote(target.href)+(x.playlistId?'לרשימת ההשמעה המלאה ב־YouTube':/(^|\.)youtube\.com$|^youtu\.be$/.test(target.hostname)?'פתיחה ב־YouTube':'צפייה באתר המקור')+'</a>'+
+ (secure(x.sourceUrl)&&x.sourceUrl!==x.url?remote(x.sourceUrl)+'מקור וקרדיטים</a>':'')+
+ (vid&&pos?'<button id="restart">התחלה מחדש</button>':'')+'</div>'+actions(x);
+ if($('restart'))$('restart').onclick=()=>{remember(x,{seconds:0});watch(x,true)};
+ $('screen').replaceChildren();clearInterval(tick);frame=null;
+ if(vid){
+  const base='https://www.youtube-nocookie.com/embed/'+vid;
+  const params=new URLSearchParams({autoplay:1,playsinline:1,enablejsapi:1,start:Math.floor(pos)});
+  if(/^https?:/.test(location.origin))params.set('origin',location.origin);
+  frame=document.createElement('iframe');frame.title=x.title;frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;
+  frame.src=base+'?'+params;
+  frame.onload=()=>{frame?.contentWindow?.postMessage('{"event":"listening","id":1}','https://www.youtube-nocookie.com')};
+  $('screen').append(frame);
+  tick=setInterval(()=>frame?.contentWindow?.postMessage('{"event":"command","func":"getCurrentTime","args":[]}','https://www.youtube-nocookie.com'),4000);
+ }else $('screen').textContent='התוכן זמין לצפייה ישירות באתר המקור.';
+ if(!$('player').open)$('player').showModal()
+}
+window.addEventListener('message',event=>{
+ if(!frame||event.source!==frame.contentWindow||event.origin!=='https://www.youtube-nocookie.com')return;
+ let msg;try{msg=typeof event.data==='string'?JSON.parse(event.data):event.data}catch{return}
+ const info=msg?.info;
+ if(!info||typeof info!=='object')return;
+ if(info.videoData?.video_id&&info.videoData.video_id!==current.videoId)return;
+ const t=Math.floor(info.currentTime);
+ if(info.playerState===0||t>0&&t>=info.duration-2){if(entry(current)?.seconds)remember(current,{seconds:0});return}
+ if(t>0&&Number.isFinite(t)&&Math.abs(t-(entry(current)?.seconds||0))>=5)remember(current,{seconds:t})
+});
+$('player').onclose=()=>{clearInterval(tick);frame=null;$('screen').replaceChildren();if(active==='mine')library(playerReturn);playerReturn=null;flushProgress()};
+document.addEventListener('click',e=>{
+ let b=e.target.closest('[data-open],[data-save],[data-report]');if(!b)return;
+ const x=items.get(b.dataset.open||b.dataset.save||b.dataset.report);if(!x)return;
+ if(b.dataset.open){playerReturn=libraryFocus(b);watch(x)}
+ if(b.dataset.save){
+  remember(x,{saved:!entry(x)?.saved});updateMarks();
+  if(active==='mine'&&!$('player').open)library(libraryFocus(b))
+ }
+ if(b.dataset.report)contact('report',x)
+});
+let catalog,feed,config,mirrorRequest;
+function mirror(){
+ if(!EMBED)return Promise.resolve(null);
+ if(!mirrorRequest)mirrorRequest=(async()=>{
+  const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),8000);
+  try{
+   const response=await fetch(feedMirror,{credentials:'omit',signal:ctl.signal});
+   if(!response.ok)return null;
+   const result=await response.json();
+   return Array.isArray(result?.items)&&result.items.some(valid)?result:null
+  }catch{return null}
+  finally{clearTimeout(timeout)}
+ })();
+ return mirrorRequest
+}
+function isShort(x){
+ return x.kind==='short'||x.category==='short'||x.durationClass==='short'||
+  (!x.durationClass&&x.duration>0&&x.duration<=240)||/#shorts?\b|\/shorts\//i.test(x.title+' '+x.url)
+}
+function dailyRow(x){
+ return isShort(x)?'short':x.category||x.kind
+}
+function dailyFeature(sorted){
+ const candidates=sorted.filter(x=>x.embeddable===true&&!x.adult&&!isShort(x)&&
+  ![x.kind,x.category].some(k=>k==='trailer'||k==='scene'));
+ const longForm=new Set(['movie','anime','series','doc']);
+ const longItems=candidates.filter(x=>x.durationClass==='long'&&(longForm.has(x.kind)||longForm.has(x.category)));
+ return longItems.find(x=>/^he/i.test(x.language))||longItems.find(x=>/^en/i.test(x.language))||longItems[0]||
+  candidates.find(x=>x.durationClass==='medium')||candidates[0]
+}
+async function daily(){
+ const el=$('dailyContent');
+ el.textContent='טוען עדכונים…';
+ try{
+  feed=await mirror()||await api('/feed/daily');
+  const list=feed.items.filter(x=>valid(x)&&!x.ai).sort((a,b)=>(Date.parse(b.publishedAt)||0)-(Date.parse(a.publishedAt)||0));
+  if(date(feed.generatedAt)){$('updated').textContent='עדכון אחרון: '+date(feed.generatedAt,true);$('updated').dateTime=new Date(feed.generatedAt).toISOString()}
+  const labels={...kind,short:'קצרים',trailer:'קדימונים',scene:'קטעים נבחרים'};
+  const featured=dailyFeature(list),rest=list.filter(x=>x!==featured);
+  const categories=[...new Set(rest.map(dailyRow))];
+  el.innerHTML=list.length?(featured?card(featured,true):'')+categories.map(k=>group(labels[k]||'עוד בעדכון היומי',rest.filter(x=>dailyRow(x)===k))).join(''):'<div class="notice row">אין כרגע עדכוני יוטיוב זמינים. <a href="#ai">לצפייה בקולנוע AI</a></div>'
+ }catch(e){mirrorRequest=null;feed=null;retry(el,e,daily)}
+}
+const lookup=$('lookup');
+let searchItems=[];
+const channelKey=x=>x.channelId||x.source||'';
+function showResults(){
+ const controls=$('refine');
+ const channel=controls.hidden?'':$('resultChannel').value;
+ const days=controls.hidden?0:Number($('resultWindow').value);
+ const now=Date.now();
+ const visible=searchItems.filter(x=>{
+  if(channel&&channelKey(x)!==channel)return false;
+  if(!days)return true;
+  const published=Date.parse(x.publishedAt);
+  return published<=now&&published>=now-days*86400000
+ });
+ $('resultCount').textContent='תוצאות החיפוש ('+visible.length+')';
+ $('resultCards').innerHTML=visible.length?grid(visible):'<p class="notice">'+(searchItems.length?'אין בתוצאות שנטענו פריטים שמתאימים למסננים האלה. אפשר לאפס את הסינון.':'לא נמצאו תוצאות. אפשר לשנות את מילות החיפוש או להסיר מסננים.')+'</p>'
+}
+function setupRefinements(){
+ const controls=$('refine');
+ controls.hidden=$('supporter').hidden||!searchItems.length;
+ controls.replaceChildren();
+ if(!controls.hidden){
+  controls.innerHTML='<label>ערוץ בתוצאות<select id="resultChannel"><option value="">כל הערוצים</option></select></label>'+
+   '<label>מועד הפרסום<select id="resultWindow"><option value="">כל הזמנים</option><option value="7">7 הימים האחרונים</option><option value="30">30 הימים האחרונים</option><option value="365">365 הימים האחרונים</option></select></label>'+
+   '<button type="button" id="clearRefine">איפוס הסינון בתוצאות</button>';
+  const channels=new Map(searchItems.map(x=>[channelKey(x),x.source||x.channelId]));
+  for(const [id,name] of channels)if(id)$('resultChannel').add(new Option(name,id));
+  controls.onchange=showResults;
+  $('clearRefine').onclick=()=>{$('resultChannel').value='';$('resultWindow').value='';showResults()}
+ }
+ showResults()
+}
+lookup.elements.type.onchange=()=>{
+ const d=lookup.elements.duration;
+ d.disabled=lookup.elements.type.value==='playlist';if(d.disabled)d.value='any'
+};
+function localSearch(snapshot,params){
+ const normalize=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[\u0591-\u05c7]/g,'');
+ const words=normalize(params.get('q')).trim().split(/\s+/);
+ const type=params.get('type'),duration=params.get('duration'),lang=params.get('lang');
+ const items=snapshot.items.filter(x=>{
+  if(!valid(x))return false;
+  if(type!=='all'&&type!==(x.playlistId?'playlist':'video'))return false;
+  if(lang&&!String(x.language||'').toLowerCase().startsWith(lang))return false;
+  const d=x.durationClass||(x.duration>0?(x.duration<=240?'short':x.duration<=1200?'medium':'long'):'');
+  if(duration&&duration!=='any'&&duration!==d)return false;
+  const text=normalize([x.title,x.source,x.description,x.creator,x.genre,x.seriesTitle].join(' '));
+  return words.every(word=>text.includes(word))
+ });
+ return {source:'offline',items}
+}
+lookup.onsubmit=async e=>{
+ e.preventDefault();const el=$('results'),button=lookup.querySelector('button');
+ if(!lookup.elements.q.value.trim()){lookup.elements.q.focus();return}
+ $('dailyContent').hidden=true;button.disabled=true;el.textContent='מחפש…';
+ try{
+  const params=new URLSearchParams(new FormData(lookup));
+  let result;
+  try{result=await api('/yt/search?'+params,null,key)}
+  catch(err){
+   const snapshot=feed||await mirror();
+   if(!snapshot)throw err;
+   result=localSearch(snapshot,params)
+  }
+  searchItems=result.items.filter(valid);
+  const source={offline:'החיפוש החי אינו זמין כרגע. מוצגות תוצאות מהקטלוג שכבר נטען.',local:'החיפוש מציג תוצאות מהקטלוג המקומי בלבד.',cache:'תוצאות שמורות מהחיפוש האחרון.',live:'תוצאות ממקורות מאושרים.'};
+  el.innerHTML='<div class="row between"><h2 id="resultCount"></h2><button id="back">חזרה לעדכונים</button></div><p class="muted">'+(source[result.source]||'')+'</p>'+
+   '<div id="refine" class="filters" role="group" aria-label="סינון התוצאות שנטענו" hidden></div><div id="resultCards"></div>';
+  setupRefinements();
+  $('back').onclick=()=>{searchItems=[];el.replaceChildren();$('dailyContent').hidden=false;lookup.reset();lookup.elements.duration.disabled=false;lookup.elements.q.focus()}
+ }catch(e){$('dailyContent').hidden=false;retry(el,e,()=>lookup.requestSubmit())}
+ finally{button.disabled=false}
+};
+const filters=$('aiFilters');
+function showCatalog(){
+ if(!catalog)return;
+ const {genre,tool}=data(filters);
+ const list=catalog.filter(x=>(!genre||x.genre===genre)&&(!tool||x.tools?.includes(tool)));
+ const sections=['movie','short','series','botflix'];
+ $('cinema').innerHTML=sections.map(k=>{
+  const subset=list.filter(x=>x.category===k);
+  if(k==='series'&&subset.length){
+   const names=[...new Set(subset.map(x=>x.seriesTitle||''))];
+   return '<div class="block"><h2>סדרות</h2>'+names.map(name=>'<div class="block">'+(name?'<h3 dir="auto">'+esc(name)+'</h3>':'')+grid(subset.filter(x=>(x.seriesTitle||'')===name).sort((a,b)=>(a.episode||0)-(b.episode||0)))+'</div>').join('')+'</div>'
+  }
+  return group(kind[k],subset,genre||tool?'אין התאמות למסננים שנבחרו.':'עדיין אין יצירות זמינות במדור הזה.')
+ }).join('')
+ const headings=$('cinema').querySelectorAll('h2');
+ $('sections').replaceChildren();
+ headings.forEach((heading,i)=>{
+  heading.tabIndex=-1;
+  const btn=document.createElement('button');
+  btn.textContent=kind[sections[i]]+' ('+list.filter(x=>x.category===sections[i]).length+')';
+  btn.onclick=()=>{heading.focus();heading.scrollIntoView({block:'start'})};
+  $('sections').append(btn)
+ })
+}
+filters.onchange=showCatalog;
+filters.onreset=()=>setTimeout(showCatalog);
+async function cinema(){
+ const el=$('cinema');el.textContent='טוען יצירות…';
+ try{
+  const snapshot=await mirror();
+  catalog=snapshot?snapshot.items.filter(x=>valid(x)&&x.ai===true):(await api('/ai/catalog')).items.filter(valid);
+  for(const [name,values] of [['genre',catalog.map(x=>x.genre)],['tool',catalog.flatMap(x=>x.tools||[])]]){
+   for(const label of [...new Set(values.filter(Boolean))].sort())filters.elements[name].add(new Option(name==='genre'?genreName(label):label,label))
+  }
+  showCatalog()
+ }catch(e){mirrorRequest=null;catalog=null;retry(el,e,cinema)}
+}
+let type;
+const report=$('contactForm'),purchase=$('purchase');
+function contact(mode,x){
+ type=mode;report.reset();report.querySelector('.status').textContent='';report.querySelector('.primary').hidden=false;
+ $('contactTitle').textContent={source:'הצעת יצירה',request:key?'בקשת תוכן בעדיפות':'בקשת תוכן',report:'דיווח על תוכן'}[mode];
+ $('subject').textContent=x?.title||(mode==='source'?'יש לצרף קישור מאובטח למקור הרשמי של היצירה.':'איזה תוכן כדאי להוסיף?');
+ report.elements.url.value=x?.url||'';report.elements.url.required=mode==='source';report.elements.url.readOnly=!!x;
+ $('contactDialog').showModal()
+}
+$('request').onclick=$('priority').onclick=()=>contact('request');
+$('submitSource').onclick=()=>contact('source');
+function submit(form,fn){
+ form.onsubmit=async e=>{
+  e.preventDefault();const status=form.querySelector('.status'),btn=form.querySelector('.primary');
+  btn.disabled=true;status.textContent='שולח…';
+  try{status.textContent=await fn(data(form))||''}
+  catch(err){status.textContent=err.message}
+  finally{btn.disabled=false}
+ }
+}
+submit(report,async values=>{
+ const res=await api('/report',{type,...values},key);
+ report.querySelector('.primary').hidden=true;return 'הפנייה התקבלה. מספר פנייה: '+res.id
+});
+async function copy(value){
+ const status=purchase.querySelector('.status');
+ try{await navigator.clipboard.writeText(value);status.textContent='הפרטים הועתקו.'}
+ catch{status.textContent='העתקה אוטומטית אינה זמינה. אפשר לבחור את הפרטים ולהעתיק ידנית.'}
+}
+function payment(){
+ if(!config?.enabled)return;
+ const {method,plan}=data(purchase),value=config.payments[method];
+ $('bankData').textContent=value;$('copy').onclick=()=>copy(value);
+ const fields=$('bankFields');fields.replaceChildren();
+ if(method==='bank'&&config.bankFields)for(const [id,label] of Object.entries({bank:'בנק',branch:'סניף',account:'חשבון',owner:'שם המוטב'})){
+  const row=document.createElement('div');row.className='row between';
+  const v=config.bankFields[id];if(!v)continue;
+  row.innerHTML='<span>'+label+': <bdi>'+esc(v)+'</bdi></span><button type="button" aria-label="העתקת '+label+'">העתקה</button>';
+  row.querySelector('button').onclick=()=>copy(v);fields.append(row)
+ }
+ const price=config.plans.find(p=>String(p.id)===plan)?.price;
+ $('amount').textContent='לאחר העברת '+price+' ₪ יש למלא את הפרטים לאישור ידני. קוד הגישה יישלח רק לאחר בדיקת ההעברה. אין חידוש אוטומטי.'
+}
+purchase.onchange=payment;
+async function configure(){
+ try{
+  config=await api('/config');$('payFields').hidden=!config.enabled;
+  $('payStatus').textContent=config.enabled?'התשלום הוא עבור שירותי DrivePlay Pro בלבד. הצפייה ב־YouTube חינמית.':'התשלום אינו זמין כרגע. הצפייה החינמית פתוחה לכולם.';
+  const method=purchase.elements.method;method.replaceChildren();
+  if(config.payments.bit)method.add(new Option('Bit','bit'));
+  if(config.payments.bank)method.add(new Option('העברה בנקאית','bank'));
+  payment()
+ }catch(e){retry($('payStatus'),e,configure)}
+}
+submit(purchase,async values=>{
+ if(!config?.enabled)throw Error('התשלום אינו זמין כרגע.');
+ const res=await api('/pro/request',values);$('payFields').hidden=true;purchase.reset();
+ return 'הבקשה נשלחה לבדיקה. מספר פנייה: '+res.id
+});
+submit($('login'),async values=>{
+ const code=values.key.trim(),res=await api('/pro/verify',{key:code});
+ if(!res.pro)throw Error('קוד לא תקף');
+ key=code;store('key',key);$('login').reset();account(res.expiresAt);await sync()
+});
+function go(tab){
+ active=['daily','ai','mine','pro'].includes(tab)?tab:'daily';
+ if(!EMBED&&location.hash!=='#'+active)history.replaceState(null,'','#'+active);
+ document.querySelectorAll('main>section').forEach(el=>el.hidden=el.id!==active&&!(active==='daily'&&el.id==='search'));
+ document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(active==='daily'&&!feed)daily();
+ if(active==='ai'&&!catalog)cinema();
+ if(active==='mine')library();
+ if(active==='pro'&&!config)configure();
+ window.scrollTo(0,0)
+}
+if(!EMBED)window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+document.addEventListener('click',event=>{
+ const anchor=event.target.closest('a[href^="#"]');
+ if(!anchor)return;
+ event.preventDefault();
+ const tab=anchor.getAttribute('href').slice(1);
+ if(tab!=='main')go(tab)
+});
+window.DPEMB={go,tab:()=>active,pause:()=>{if($('player').open)$('player').close()},
+ // plays one video of the daily list by its id (the home page rows call this)
+ play:async id=>{try{const snap=feed||await mirror()||await api('/feed/daily');const x=(snap.items||[]).find(i=>i.videoId===id&&valid(i));if(x)watch(x)}catch{}}};
+account();go(window.DP_TAB||(!EMBED&&location.hash.slice(1))||'daily');if(key)sync();
+if(parent!==window)try{parent.postMessage({dp:'ready'},'*')}catch{}
+if(EMBED)try{parent.DPHUB.ready('next')}catch{}
+</script>
+</body>
+</html>
