@@ -1,0 +1,28 @@
+# Drive Play welcomes search engines and AI assistants. A short summary for language models: /llms.txt
+User-agent: *
+Allow: /
+Disallow: /beta/
+Disallow: /sites/
+Disallow: /data/
+
+# Named search and AI crawlers (a crawler that finds its own name reads only that group, so the same rules repeat here)
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+Disallow: /beta/
+Disallow: /sites/
+Disallow: /data/
+
+Sitemap: https://meir136284.github.io/sitemap.xml
