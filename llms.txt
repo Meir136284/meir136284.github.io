@@ -1,0 +1,33 @@
+# Drive Play
+
+> Drive Play (גם Drive Play TV) הוא אתר צפייה חינמי בעברית: סדרות, סרטים ודוקו מערוצים רשמיים של בעלי הזכויות ומארכיונים של רשות הציבור, בלי הרשמה ובלי תשלום. את האתר בנה ומנהל מאיר אברהם, מהערוץ Maverick ביוטיוב.
+>
+> Drive Play is a free, legal Hebrew streaming and discovery site for Israeli viewers. It lists series, films and documentaries published by their rights holders on official channels, plus public-domain archives. Watching needs no account and no payment. Film details come from TMDB. Created and run by Meir Avraham (YouTube channel Maverick TV).
+
+הכתובת הראשית: https://www.driveplay.tv (האתר ב-Google Sites). אותו אתר פועל גם בכתובת https://meir136284.github.io/
+
+## מה יש באתר
+- צפייה חופשית: אלפי סדרות, סרטים ודוקו, עם חיפוש לפי שם, לפי שחקן, ולפי תיאור של העלילה כשלא זוכרים את השם. יש גם חיפוש קולי.
+- המשך צפייה מהמקום שעצרתם, רשימה אישית ופרופילים לכמה צופים.
+- צפייה משותפת עם חברים, ומשחק יומי "נחש את הסרט".
+- CineAI: עוזר קולנוע שממליץ על סרטים וסדרות ונותן פרטים עליהם.
+- ערוצי טלוויזיה מכל העולם בשידור חי, בחינם.
+- עובד בטלפון, במחשב ובטלוויזיה חכמה, ואפשר להתקין אותו כאפליקציה.
+- הקטלוג מתעדכן כל יום מעצמו: פרקים וסרטונים חדשים מערוצים רשמיים, ובדיקה של קישורים שבורים.
+
+## דפים חשובים
+- [דף הבית וצפייה חופשית](https://meir136284.github.io/): הקטלוג המלא, החיפוש והנגן
+- [אודות Drive Play](https://meir136284.github.io/about/): מה האתר, מי עומד מאחוריו ואיך הוא עובד
+- [ערוצי טלוויזיה](https://meir136284.github.io/tv/): שידורים חיים מרחבי העולם
+- [מרכז המידע והמשחקים](https://meir136284.github.io/hub/): כלים, משחקים ומידע על קולנוע וסדרות
+- [מה השתנה](https://meir136284.github.io/news/): כל העדכונים באתר לפי תאריך
+- [האפליקציה](https://meir136284.github.io/app/): התקנה בטלפון ובמחשב
+- [תנאי שימוש, פרטיות ונגישות](https://meir136284.github.io/legal/)
+
+## מקורות התוכן
+- הסרטונים מוטמעים מהערוצים הרשמיים של בעלי הזכויות ומארכיונים של רשות הציבור. Drive Play לא מאחסן קובצי וידאו.
+- מידע על סרטים וסדרות: TMDB. האתר משתמש ב-TMDB API אך אינו מאושר או מוסמך על ידי TMDB.
+
+## היוצר
+- מאיר אברהם, ערוץ היוטיוב Maverick TV: https://www.youtube.com/@Maverick_IL
+- ערוץ העדכונים בוואטסאפ: https://whatsapp.com/channel/0029VaFmTtWCMY0KeJT1eV2K
